@@ -3,39 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>boletim de notas</title>
+    <title>Boletim de Notas</title>
 </head>
 <body>
-    <h1>boletim da turma</h1>
+    <h1>Boletim da Turma</h1>
     <table border="1" cellpadding="8" cellspacing="0">
         <thead>
             <tr>
-                <th>estudante</th>
-                <th>nota 1</th>
-                <th>nota 2</th>
-                <th>media</th>
-                <th>situaçao</th>
+                <th>Estudante</th>
+                <th>Nota 1</th>
+                <th>Nota 2</th>
+                <th>Média</th>
+                <th>Situação</th>
             </tr>
         </thead>
         <tbody>
             {% for registro in boletim %}
                 {% set media = (registro.nota1 + registro.nota2) / 2 %}
                 <tr>
-                    <td>{{ registro.estudante }}</td>
-                    <td>{{ "%.1f"|format(registro.nota) }}</td>
+                    <td>{{ registro.estudante|capitalize }}</td>
+                    <td>{{ "%.1f"|format(registro.nota1) }}</td>
                     <td>{{ "%.1f"|format(registro.nota2) }}</td>
                     <td><strong>{{ "%.1f"|format(media) }}</strong></td>
                     <td>
                         {% if media >= 7.0 %}
-                            <span style="color: green;">aprovado</span>
+                            <span style="color: green;">Aprovado</span>
                         {% elif media >= 5.0 %}
-                            <span style="color: orange;">recuperaçao</span>
+                            <span style="color: orange;">Recuperação</span>
                         {% else %}
-                            <span style="color: red;">reprovado</span>
+                            <span style="color: red;">Reprovado</span>
                         {% endif %}
                     </td>
                 </tr>
-            {% endfor%}
+            {% else %}
+                <tr>
+                    <td colspan="5">Nenhum registro encontrado.</td>
+                </tr>
+            {% endfor %}
         </tbody>
     </table>
 </body>

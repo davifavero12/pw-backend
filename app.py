@@ -2,15 +2,17 @@ from flask import Flask, render_template
 
 app = Flask(__name__)
 
-@app.route("/turma")
-def turma():
-    alunos = ["ana", "bruno", "carlos", "diana", "paulo"]
-    info = {
-        "curso": "programaçao web",
-        "turno": "manha",
-        "total": len(alunos)
-    }
-    return render_template("turma.html", alunos=alunos, info=info)
+
+@app.route("/notas")
+def notas():
+    boletim = [
+        {"estudante": "ana", "nota1": 8.5, "nota2": 9.0},
+        {"estudante": "bruno", "nota1": 5.0, "nota2": 6.0},
+        {"estudante": "carlos", "nota1": 3.5, "nota2": 4.0},
+        {"estudante": "diana", "nota1": 7.0, "nota2": 7.5},
+    ]
+    return render_template("notas.html", boletim=boletim)
+
 
 if __name__ == "__main__":
     app.run(debug=True)
