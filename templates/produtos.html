@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>catalogo da loja</h1>
+    <p>total de itens cadastrados: {{ catalogo|length }}</p>
+
+    <ul>
+        {% for item in catalogo %}
+            <li>
+                <strong>{{ item.nome }}</strong> - r$ {{ "%.2f"|format(item.preco) }}
+
+                {% if item.disponivel %}
+                    <span style="color: green;">(em estoque)</span>
+                {% else %}
+                    <span style="color: red;">(esgotado)</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
