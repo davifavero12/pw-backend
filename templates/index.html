@@ -3,18 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ titulo }}</title>
+    <title>calculadora flask</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     
-    <h1>minhas imagens</h1>
+    <h1>calculadora</h1>
 
-    <div class="galeria">
-        <img src="{{ url_for('static', filename='images/download (1).jpg') }}" alt="">
-        <img src="{{ url_for('static', filename='images/download.jpg') }}" alt="">
+    <form method="post">
 
-    </div>
+        <div class="campo">
+            <label><strong>primeiro numero:</strong></label>
+            <br><br>
+            <input type="number" step="any" name="num1" required>
+        </div>
 
+        <div class="campo">
+            <label><strong>operaçao:</strong></label>
+            <br><br>
+            <select name="operaçao">
+                <option value="soma">somar (+)</option>
+                <option value="subtracao">subtrair (-)</option>
+                <option value="multiplicaçao">multiplicar (x)</option>
+                <option value="divisao">dividir (/)</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label><strong>segundo numero:</strong></label>
+            <br><br>
+            <input type="number" step="any" name="num2" required>
+        </div>
+        <button type="submit">calcular</button>
+    </form>
+    {% if erro%}
+        <p class="erro">{{ erro }}</p>
+    {% endif %}
+
+    {% if resultado is not none %}
+        <div class="resultado">
+            resultado: <strong>{{ resultado }}</strong>
+        </div>
+    {% endif %}
+    
 </body>
 </html>
