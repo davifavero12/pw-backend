@@ -45,8 +45,35 @@ def pesquisar(termo):
         ORDER BY nota DESC
         """,
         (f"%{termo}%", f"%{termo}%", f"%{termo}%")
+
     ).fetchall()
     con.close()
     return games
+def buscar_por_id(id):
+    with conectar() as con:
+        return con.execute(
+            "SELECT * FROM games WHERE id = ?", (id,)
+        ).fetchone()
+    
+def atualizar(id, nome, genero, plataforma, nota):
+    with conectar() as con:
+        con.execute(
+            """UPDATE games
+            SET nome = ?, plataforma = ?, nota = ?
+            WHERE id = ?"""
+            (nome, genero, plataforma, nota, id),
+        )
 
-criar_tabela()
+def excluir(id):
+    with conectar() as con:
+        con.execute("DELETE FROM games WHERE id = ?", (id,))
+def filtrar(termo="", genero="", plataforma="", ordem="nota_desc"):
+    consulta = """
+        SELECT * FROM games
+        WHERE nome LIKE ?
+            AND (? = '' OR genero = ?)
+            AND (? = '' OR plataforma)
+    """
+    parametros = [
+        
+    ]
